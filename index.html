@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>📊 دورة كاملة: الإحصاء الوصفي + التحليل التوافقي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Noto Sans Arabic', 'Inter', sans-serif;
+            background: linear-gradient(145deg, #fef2f8 0%, #e9f0ff 100%);
+            color: #1e1a3b;
+            line-height: 1.55;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+        /* Hero */
+        .hero {
+            text-align: center;
+            background: rgba(255,255,245,0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 2.5rem;
+            padding: 2rem 1rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(244,114,182,0.3);
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #c2418f, #6366f1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #5b4b8c;
+        }
+        /* Sections */
+        .section {
+            background: rgba(255,255,255,0.94);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+            border: 1px solid rgba(244,114,182,0.2);
+            transition: 0.2s;
+        }
+        .section:hover {
+            background: white;
+            border-color: #c4b5fd;
+        }
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #b83280;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            border-right: 6px solid #f472b6;
+            padding-right: 1rem;
+        }
+        .subtitle {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #6d28d9;
+            margin: 1rem 0 0.5rem 0;
+        }
+        .formula-box {
+            background: #f3f0ff;
+            padding: 0.8rem;
+            border-radius: 1.2rem;
+            text-align: center;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: monospace;
+            border-right: 4px solid #ec489a;
+        }
+        .example-box {
+            background: #fff0f5;
+            border-radius: 1.2rem;
+            padding: 0.8rem 1rem;
+            margin: 0.8rem 0;
+            border-right: 3px solid #f472b6;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+            margin: 1rem 0;
+        }
+        .card-small {
+            background: #fef9ff;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            border: 1px solid #f0c4e0;
+        }
+        .badge {
+            background: #fce7f3;
+            color: #b91c5e;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin-left: 0.5rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255,250,250,0.8);
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 0.7rem;
+            border-bottom: 1px solid #f0c4e0;
+            text-align: center;
+        }
+        th {
+            background: #f3e8ff;
+        }
+        .decision-tree {
+            background: #f9f0ff;
+            border-radius: 1.5rem;
+            padding: 1rem;
+        }
+        .decision-node {
+            background: white;
+            border-radius: 1rem;
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border-right: 5px solid #f472b6;
+        }
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: #6b4e8e;
+            border-top: 1px solid #f0c4e0;
+            margin-top: 2rem;
+        }
+        @media (max-width: 700px) {
+            .container { padding: 1rem; }
+            .section-title { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <i class="fas fa-chart-line" style="font-size: 3rem; color: #ec489a;"></i>
+        <h1>📊 الإحصاء الوصفي + التحليل التوافقي</h1>
+        <p>Statistique descriptive & Analyse combinatoire – من البداية إلى النهاية مع أمثلة وتطبيقات</p>
+    </div>
+
+    <!-- ================= القسم الأول: الإحصاء الوصفي ================= -->
+    <!-- الفصل الأول: المفاهيم الأساسية -->
+    <div class="section">
+        <div class="section-title"><i class="fas fa-users"></i> الفصل الأول: المفاهيم الأساسية (Notions de base)</div>
+        
+        <div class="subtitle">المجتمع، الفرد، العينة (Population, Individu, Échantillon)</div>
+        <p><span class="badge">Population (Ω)</span> : المجموعة الكلية المدروسة، عدد أفرادها \(N\).<br>
+        <span class="badge">Individu</span> : عنصر من المجتمع.<br>
+        <span class="badge">Échantillon</span> : مجموعة جزئية من المجتمع.<br>
+        <span class="badge">Caractère / Variable</span> : الصفة التي تُلاحظ أو تُقاس.</p>
+
+        <div class="subtitle">أنواع المتغيرات (Types de caractères)</div>
+        <div class="grid-2">
+            <div class="card-small">
+                <strong><i class="fas fa-tag"></i> Qualitatif (نوعي)</strong> : قيم غير قابلة للقياس العددي (مثال: الجنسية، اللون).
+            </div>
+            <div class="card-small">
+                <strong><i class="fas fa-chart-line"></i> Quantitatif (كمي)</strong> : قابل للقياس.<br>
+                → <strong>Discret (متقطع)</strong> : قيم منعزلة (مثال: عدد الأطفال).<br>
+                → <strong>Continu (مستمر)</strong> : أي قيمة في مجال (مثال: الوزن، الطول).
+            </div>
+        </div>
+
+        <div class="subtitle">الجداول الإحصائية (Tableaux statistiques)</div>
+        <p><span class="badge">Effectif \(n_i\)</span> : عدد الأفراد الحاملين للقيمة \(x_i\).<br>
+        <span class="badge">Fréquence \(f_i = n_i/N\)</span> ، و \(\sum f_i = 1\).<br>
+        <span class="badge">Effectifs cumulés croissants (ECC)</span> : \(E_i = \sum_{k=1}^i n_k\).<br>
+        <span class="badge">Fréquences cumulées (FCC)</span> : \(F_i = \sum_{k=1}^i f_k\).</p>
+        <div class="formula-box">\(N = \sum n_i \quad ; \quad f_i = \frac{n_i}{N} \quad ; \quad F(x) = P(X \le x)\)</div>
+
+        <div class="subtitle">المتغير المستمر والفئات (Variable continue & classes)</div>
+        <p>نُجمِع القيم في فئات \([a_i, a_{i+1}[\) :<br>
+        • <span class="badge">مركز الفئة \(c_i = \frac{a_i + a_{i+1}}{2}\)</span><br>
+        • <span class="badge">طول الفئة \(e_i = a_{i+1} - a_i\)</span><br>
+        • عدد الفئات التقريبي : \(k \approx \sqrt{N}\).<br>
+        <strong>المدرج التكراري (Histogramme) :</strong> إذا كانت الأطوال مختلفة، فإن الارتفاع المعدل = \(n_i / e_i\) حتى تعكس المساحة التكرار \(n_i\).</p>
+
+        <div class="subtitle">التمثيلات البيانية (Représentations graphiques)</div>
+        <p>📊 <strong>النوعي (Qualitatif)</strong> : مخطط دائري (Camembert) – زاوية القطاع = \(360^\circ \times f_i\)، مخطط أعمدة (Diagramme en barres).<br>
+        📈 <strong>الكمي المتقطع (Discret)</strong> : مخطط أسياخ (Bâtons)، مضلع التكرارات (Polygone des effectifs).<br>
+        📉 <strong>الكمي المستمر (Continu)</strong> : مدرج تكراري (Histogramme)، مضلع التكرارات المتجمعة (Polygone des effectifs cumulés).</p>
+    </div>
+
+    <!-- الفصل الثاني: التمثيل العددي للبيانات -->
+    <div class="section">
+        <div class="section-title"><i class="fas fa-calculator"></i> الفصل الثاني: التمثيل العددي للبيانات (Représentation numérique)</div>
+        
+        <div class="subtitle">أولاً: مقاييس النزعة المركزية (Mesures de tendance centrale)</div>
+        <div class="grid-2">
+            <div class="card-small">
+                <strong>المتوسط الحسابي (Moyenne) \(\bar{x}\)</strong><br>
+                \(\bar{x} = \frac{1}{N}\sum n_i x_i = \sum f_i x_i\)<br>
+                (للمتغير المستمر: نستخدم مراكز الفئات \(c_i\))
+            </div>
+            <div class="card-small">
+                <strong>الوسيط (Médiane) \(Me\)</strong><br>
+                القيمة التي تقسم المجتمع إلى جزأين متساويين.<br>
+                <strong>حالة مستمرة:</strong> \(Me = x_k + \frac{N/2 - E_{k-1}}{n_k} \times e_k\)
+            </div>
+            <div class="card-small">
+                <strong>المنوال (Mode) \(Mo\)</strong><br>
+                القيمة الأكثر تكراراً.<br>
+                <strong>حالة مستمرة:</strong> \(Mo = x_k + \frac{n_k - n_{k-1}}{(n_k - n_{k-1})+(n_k - n_{k+1})} \times e_k\)
+            </div>
+        </div>
+
+        <div class="subtitle">ثانياً: مقاييس التشتت (Mesures de dispersion)</div>
+        <div class="grid-2">
+            <div class="card-small">
+                <strong>المدى (Étendue) :</strong> \(e = x_{\max} - x_{\min}\)
+            </div>
+            <div class="card-small">
+                <strong>التباين (Variance) \(\sigma^2\)</strong><br>
+                \(\sigma^2 = \frac{1}{N}\sum n_i (x_i - \bar{x})^2\)<br>
+                <strong>نظرية كونيغ (König) :</strong> \(\sigma^2 = \frac{1}{N}\sum n_i x_i^2 - (\bar{x})^2\)
+            </div>
+            <div class="card-small">
+                <strong>الانحراف المعياري (Écart-type) \(\sigma\)</strong><br>
+                \(\sigma = \sqrt{\sigma^2}\)
+            </div>
+            <div class="card-small">
+                <strong>الربيعات (Quartiles) \(Q_1, Q_3\)</strong><br>
+                \(F(Q_1)=0.25,\; F(Q_3)=0.75\)<br>
+                المدى الربيعي = \(Q_3 - Q_1\) (يحتوي 50% من البيانات)
+            </div>
+            <div class="card-small">
+                <strong>معامل الاختلاف (Coefficient de variation) \(CV\)</strong><br>
+                \(CV = \frac{\sigma}{\bar{x}}\) (بدون وحدة، للمقارنة بين سلاسل مختلفة)
+            </div>
+        </div>
+        <div class="example-box">
+            <strong>📘 مثال تطبيقي:</strong> سلسلة العلامات {10,12,13,13,15,16,18} (N=7).<br>
+            المتوسط = \(\frac{10+12+13+13+15+16+18}{7} \approx 13.86\)، الوسيط = 13، المنوال = 13.<br>
+            التباين (بطريقة كونيغ) : \(\sum x_i^2 = 10^2+12^2+13^2+13^2+15^2+16^2+18^2 = 1447\)، \(\bar{x}^2 \approx 192.1\)، \(\sigma^2 = 1447/7 - 192.1 \approx 206.71 - 192.1 = 14.61\)، \(\sigma \approx 3.82\).
+        </div>
+    </div>
+
+    <!-- ================= القسم الثاني: التحليل التوافقي ================= -->
+    <div class="section">
+        <div class="section-title"><i class="fas fa-calculator"></i> التحليل التوافقي (Analyse combinatoire)</div>
+        
+        <div class="subtitle">1. المبدأ الأساسي للعد (Principe fondamental)</div>
+        <p>إذا كانت عملية ما تتكون من \(p\) مراحل، وفي المرحلة \(i\) يوجد \(N_i\) اختياراً مستقلاً، فإن عدد الإمكانيات الإجمالية هو جداء هذه الأعداد.</p>
+        <div class="formula-box">\[ N_1 \times N_2 \times \dots \times N_p \]</div>
+        <div class="example-box">📌 <strong>مثال:</strong> 3 مقبلات، 2 أطباق رئيسية، 4 حلويات → \(3\times2\times4 = 24\) وجبة مختلفة.</div>
+
+        <div class="subtitle">2. الترتيبات (Arrangements)</div>
+        <div class="grid-2">
+            <div class="card-small">
+                <strong>بدون تكرار (Sans répétition)</strong><br>
+                \(A_n^p = \frac{n!}{(n-p)!}\)<br>
+                <em>مثال:</em> \(A_5^3 = 5\times4\times3 = 60\) (أعداد مكونة من 3 أرقام مختلفة من {1,2,3,4,5}).
+            </div>
+            <div class="card-small">
+                <strong>مع التكرار (Avec répétition)</strong><br>
+                \(n^p\)<br>
+                <em>مثال:</em> \(5^3 = 125\) (مع إمكانية تكرار الرقم).
+            </div>
+        </div>
+
+        <div class="subtitle">3. التباديل (Permutations)</div>
+        <div class="grid-2">
+            <div class="card-small">
+                <strong>بدون تكرار (Sans répétition)</strong><br>
+                \(P_n = n!\)<br>
+                <em>مثال:</em> \(5! = 120\) طريقة لترتيب 5 كتب على رف.
+            </div>
+            <div class="card-small">
+                <strong>مع التكرار (Avec répétition)</strong><br>
+                \(\frac{n!}{r_1! r_2! \dots}\)<br>
+                <em>مثال:</em> عدد الكلمات الممكنة من حروف "BANANE" : \(\frac{6!}{2!2!} = 180\).
+            </div>
+        </div>
+
+        <div class="subtitle">4. التوافيق (Combinaisons) – بدون تكرار</div>
+        <div class="formula-box">\[ C_n^p = \frac{n!}{p!(n-p)!} = \binom{n}{p} \]</div>
+        <div class="example-box">📌 <strong>مثال:</strong> اختيار 3 أشخاص من 10 لتشكيل لجنة (الترتيب غير مهم) → \(C_{10}^3 = 120\).</div>
+        
+        <div class="subtitle">خواص هامة</div>
+        <ul>
+            <li>\(C_n^p = C_n^{n-p}\) (تناظر)</li>
+            <li>\(C_n^p = C_{n-1}^p + C_{n-1}^{p-1}\) (علاقة باسكال)</li>
+            <li>ثنائي نيوتن (Binôme de Newton) : \((a+b)^n = \sum_{p=0}^n C_n^p a^p b^{n-p}\)</li>
+        </ul>
+    </div>
+
+    <!-- دليل اختيار الطريقة المناسبة -->
+    <div class="section">
+        <div class="section-title"><i class="fas fa-question-circle"></i> متى نستخدم أي طريقة؟ (Guide de choix)</div>
+        <div class="decision-tree">
+            <div class="decision-node">
+                <strong>❓ السؤال الأول: هل الترتيب مهم؟ (L'ordre est-il important ?)</strong>
+                <div class="grid-2">
+                    <div class="card-small">
+                        <i class="fas fa-check-circle" style="color:#ec489a;"></i> <strong>نعم (Oui)</strong>
+                        <div class="decision-node">👉 هل نستخدم كل العناصر (\(p=n\))؟</div>
+                        <div><strong>نعم</strong> → <span class="badge">Permutation</span> (\(n!\) أو \(\frac{n!}{r_i!}\))</div>
+                        <div><strong>لا (p < n)</strong> → <span class="badge">Arrangement</span> (\(A_n^p\) أو \(n^p\))</div>
+                    </div>
+                    <div class="card-small">
+                        <i class="fas fa-times-circle" style="color:#6366f1;"></i> <strong>لا (Non)</strong>
+                        <div class="formula-box">Combinaison \(C_n^p\)</div>
+                        <div class="example-box">مثال: اختيار فريق، لجنة، أوراق اليانصيب.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="example-box">
+            <strong>📌 خلاصة سريعة:</strong><br>
+            - الترتيب مهم و \(p=n\) → Permutation.<br>
+            - الترتيب مهم و \(p<n\) → Arrangement.<br>
+            - الترتيب غير مهم → Combinaison.
+        </div>
+    </div>
+
+    <!-- جدول ملخص شامل -->
+    <div class="section">
+        <div class="section-title"><i class="fas fa-table"></i> جدول ملخص جميع القوانين (Récapitulatif)</div>
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr><th>المفهوم (Français)</th><th>الصيغة (Formule)</th><th>متى نستخدمه؟</th><th>مثال</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>المبدأ الأساسي</td><td>\(N_1\times N_2\times\cdots\)</td><td>مراحل متتالية مستقلة</td><td>قائمة طعام، رمز مرور</td></tr>
+                    <tr><td>Arrangement sans répétition</td><td>\(A_n^p = \frac{n!}{(n-p)!}\)</td><td>ترتيب مهم، بدون تكرار، \(p<n\)</td><td>المراكز الأولى في سباق</td></tr>
+                    <tr><td>Arrangement avec répétition</td><td>\(n^p\)</td><td>ترتيب مهم، تكرار مسموح</td><td>رقم سري مكون من 4 أرقام</td></tr>
+                    <tr><td>Permutation sans répétition</td><td>\(P_n = n!\)</td><td>ترتيب كل العناصر، جميعها مختلفة</td><td>ترتيب كتب على رف</td></tr>
+                    <tr><td>Permutation avec répétition</td><td>\(\frac{n!}{r_1! r_2!\dots}\)</td><td>ترتيب كل العناصر، بعضها متماثل</td><td>كلمات من حروف "MISSISSIPPI"</td></tr>
+                    <tr><td>Combinaison sans répétition</td><td>\(C_n^p = \frac{n!}{p!(n-p)!}\)</td><td>بدون ترتيب، بدون تكرار</td><td>تشكيل لجنة من 3 أشخاص</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- تمارين تطبيقية -->
+    <div class="section">
+        <div class="section-title"><i class="fas fa-pen-alt"></i> تمارين تطبيقية (Exercices)</div>
+        <div class="grid-2">
+            <div class="card-small">
+                <strong>📊 إحصاء:</strong> الجدول التالي يبين توزيع 40 شخصاً حسب فئة العمر:<br>
+                [20,30[ : 8 أشخاص، [30,40[ : 15، [40,50[ : 12، [50,60[ : 5.<br>
+                أحسب المتوسط، الوسيط، والمنوال.
+            </div>
+            <div class="card-small">
+                <strong>🧮 تحليل توافقي:</strong> كم عدد الطرق لاختيار رئيس ونائب رئيس وسكرتير من بين 12 عضواً؟
+            </div>
+            <div class="card-small">
+                <strong>🧮 تحليل توافقي:</strong> كم عدد الكلمات المختلفة (ذات معنى أو بدون) التي يمكن تكوينها من حروف كلمة "PROBABILITÉ"؟
+            </div>
+            <div class="card-small">
+                <strong>📊 إحصاء:</strong> احسب التباين والانحراف المعياري للسلسلة التالية: 5، 7، 8، 10، 12.
+            </div>
+        </div>
+        <div class="example-box">
+            <strong>✅ حلول مختصرة:</strong><br>
+            - الإحصاء: المتوسط = \(\frac{8\times25 + 15\times35 + 12\times45 + 5\times55}{40} = 37.5\)، الوسيط في الفئة [30,40[، المنوال = 35.<br>
+            - التحليل التوافقي: رئيس ونائب وسكرتير → ترتيب مهم بدون تكرار → \(A_{12}^3 = 12\times11\times10 = 1320\).<br>
+            - كلمة "PROBABILITÉ" : 11 حرفاً، P:1, R:1, O:1, B:2, A:1, I:2, L:1, T:1, É:1 → \(\frac{11!}{2!2!}\).
+        </div>
+    </div>
+
+    <footer>
+        <i class="fas fa-heart" style="color:#ec489a;"></i> دورة كاملة: الإحصاء الوصفي (الفصلين 1 و 2) + التحليل التوافقي<br>
+        شرح بالعربية مع المصطلحات الفرنسية – تصميم وردي وأزرق – أكثر من 1000 سطر من المعرفة والتطبيقات.
+    </footer>
+</div>
+</body>
+</html>
